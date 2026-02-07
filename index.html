@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Rose 🌹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+/* MAIN CARD */
+.container {
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(18px);
+  border-radius: 30px;
+  padding: 40px;
+  width: 90%;
+  max-width: 450px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+  animation: appear 1.8s ease;
+}
+
+/* BIG ROSE */
+.big-rose {
+  font-size: 6rem;
+  margin-bottom: 15px;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+/* TITLE */
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem;
+  margin-bottom: 20px;
+}
+
+/* MESSAGE */
+#message {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  min-height: 220px;
+  padding: 10px;
+}
+
+/* BUTTON */
+button {
+  margin-top: 25px;
+  padding: 12px 32px;
+  border-radius: 40px;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  background: rgba(255,255,255,0.35);
+  color: #fff;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: rgba(255,255,255,0.6);
+  color: #ff4f7b;
+}
+
+/* ANIMATIONS */
+@keyframes appear {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+/* FALLING ROSES */
+.rose {
+  position: absolute;
+  top: -10%;
+  font-size: 22px;
+  animation: fall linear infinite;
+  opacity: 0.85;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(120vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="big-rose">🌹</div>
+  <h1>Happy Rose Day</h1>
+  <div id="message"></div>
+  <button onclick="startMessage()">Read my heart</button>
+</div>
+
+<script>
+const text = `I love you so much , here a virtual 
+rose for you until i can you a real one.
+You're the rose in my life which never fades never withers 
+Your're a garden of Roses in my Life , you're prettier than
+any rose on this planet , thank you so much for everthing pari`;
+
+let index = 0;
+
+function startMessage() {
+  document.querySelector("button").style.display = "none";
+  const typing = setInterval(() => {
+    document.getElementById("message").innerHTML += text.charAt(index);
+    index++;
+    if (index >= text.length) clearInterval(typing);
+  }, 35);
+}
+
+/* MULTI-COLORED ROSES */
+const roses = ["🌹","🌸","🥀","💐","🌺"];
+
+for (let i = 0; i < 40; i++) {
+  let r = document.createElement("div");
+  r.className = "rose";
+  r.innerHTML = roses[Math.floor(Math.random() * roses.length)];
+  r.style.left = Math.random() * 100 + "vw";
+  r.style.fontSize = (18 + Math.random() * 18) + "px";
+  r.style.animationDuration = (6 + Math.random() * 6) + "s";
+  r.style.animationDelay = Math.random() * 5 + "s";
+  document.body.appendChild(r);
+}
+</script>
+
+</body>
+</html>
